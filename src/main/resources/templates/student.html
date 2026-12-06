@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http:www.thymeleaf.org">
+<head>
+<meta charset="UTF-8"/>
+<title>Students</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+ integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+ crossorigin="anonymous">
+
+</head>
+<body>
+<nav  class="navbar navbar-expand-md bg-dark navbar-dark">
+<!-- brand -->
+<a class="navbar-brand" href="#">Student Management system</a>
+<!-- Toggler/collapsibe button -->
+<button class="navbar-toggler"type="button"data-toggle="collapse"
+data-target="#collapsiblenavbar">
+<span class="navbar-toggler-icon"></span>
+</button>
+<!-- navbar links  -->
+<div class="collapse navbar-collapse"id="collapsiblenavbar">
+
+<ul class="navbar-nav">
+<li class="nav-item"><a class="nav-link"th:href="@{students}">student Management</a></li>
+</ul>
+</div>
+
+
+</nav>
+
+<div class ="container mt-4">
+<h2 class="text-center" style="text-align:center;margin-bottom:20px;">Student list</h2>
+<div class="row">
+<div class="col-lg-3">
+<a th:href="@{/students/new}"class="btn btn-primary btn-sm mb-3">Add Student</a>
+</div>
+</div>
+
+<table class="table table=striped">
+<thead class ="table-dark">
+<tr>
+<th>First Name </th>
+<th>Last Name </th>
+<th>email </th>
+<th>Action</th>
+
+</tr>
+
+
+</thead>
+<tbody>
+<tr th:each="student: ${Student}">
+
+    <td th:text="${student.firstName}"></td>
+    <td th:text="${student.lastName}"></td>
+    <td th:text="${student.email}"></td>
+    <td>
+        <a th:href="@{/students/edit/{id}(id=${student.id})}" class="btn btn-primary btn-sm">Update</a>
+        <a th:href="@{/students/{id}(id=${student.id})}" class="btn btn-danger btn-sm">Delete</a>
+    </td>
+</tr>
+
+</tbody>
+</table>
+</div>
+</body>
+</html>
